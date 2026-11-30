@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth – Home Automation Control Platform</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- LOGIN -->
+<section id="login" class="login">
+  <form id="loginForm" class="login-card">
+    <h1>Hearth</h1>
+    <p>Sign in to control your home.</p>
+    <label>Email <input type="email" id="loginEmail" value="admin@hearth.com" required></label>
+    <label>Role
+      <select id="loginRole"><option value="Admin">Admin</option><option value="Homeowner">Homeowner</option></select>
+    </label>
+    <button class="btn primary">Sign in</button>
+  </form>
+</section>
+
+<!-- APP -->
+<div id="app" hidden>
+  <header class="top">
+    <strong class="brand">Hearth</strong>
+    <nav id="nav"></nav>
+    <span id="who"></span>
+    <button class="btn ghost" id="logout">Sign out</button>
+  </header>
+  <main>
+    <!-- ADMIN -->
+    <section id="admin-users" class="view">
+      <h2>User management</h2>
+      <form id="userForm" class="row">
+        <input type="hidden" id="userId">
+        <input id="uName" placeholder="Name" required>
+        <input id="uEmail" type="email" placeholder="Email" required>
+        <select id="uRole"><option>Homeowner</option><option>Admin</option></select>
+        <button class="btn primary" id="userSave">Create user</button>
+        <button type="button" class="btn ghost" id="userCancel" hidden>Cancel</button>
+      </form>
+      <table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th></th></tr></thead><tbody id="userRows"></tbody></table>
+    </section>
+
+    <section id="admin-devices" class="view">
+      <h2>Device compatibility</h2>
+      <form id="devForm" class="row">
+        <input id="dName" placeholder="Device name" required>
+        <select id="dType"><option>Light</option><option>Thermostat</option><option>Lock</option><option>Fan</option><option>Camera</option></select>
+        <select id="dCompat"><option>Zigbee</option><option>Z-Wave</option><option>Wi-Fi</option><option>Bluetooth</option></select>
+        <button class="btn primary">Submit device</button>
+      </form>
+      <table><thead><tr><th>Device</th><th>Type</th><th>Compatibility</th><th>Status</th><th></th></tr></thead><tbody id="devRows"></tbody></table>
+    </section>
+
+    <section id="admin-settings" class="view">
+      <h2>System settings</h2>
+      <form id="setForm" class="stack">
+        <label>Platform name <input id="sName"></label>
+        <label>Temperature unit <select id="sUnit"><option value="C">Celsius</option><option value="F">Fahrenheit</option></select></label>
+        <label>Session timeout (minutes) <input id="sTimeout" type="number" min="1"></label>
+        <label class="check"><input id="sNotify" type="checkbox"> Send alert notifications</label>
+        <button class="btn primary">Save settings</button>
+      </form>
+    </section>
+
+    <!-- HOMEOWNER -->
+    <section id="home-control" class="view">
+      <h2>Device control</h2>
+      <p class="muted" id="noDev" hidden>No approved devices yet. Ask an admin to approve one.</p>
+      <div id="devCards" class="grid"></div>
+    </section>
+
+    <section id="home-rules" class="view">
+      <h2>Automation rules</h2>
+      <form id="ruleForm" class="row">
+        <span>If</span>
+        <select id="rCond">
+          <option value="temp>">temperature is above</option>
+          <option value="temp<">temperature is below</option>
+          <option value="security=Alert">security status is Alert</option>
+        </select>
+        <input id="rVal" type="number" placeholder="°" value="28">
+        <span>then</span>
+        <select id="rDev"></select>
+        <select id="rAct"><option value="on">turn on</option><option value="off">turn off</option></select>
+        <button class="btn primary">Add rule</button>
+      </form>
+      <ul id="ruleList" class="list"></ul>
+    </section>
+
+    <section id="home-monitor" class="view">
+      <h2>Home environment</h2>
+      <div class="grid">
+        <div class="card"><span class="muted">Temperature</span><b class="big" id="mTemp">--</b></div>
+        <div class="card"><span class="muted">Humidity</span><b class="big" id="mHum">--</b></div>
+        <div class="card"><span class="muted">Security</span><b class="big" id="mSec">--</b></div>
+      </div>
+      <div class="row"><button class="btn ghost" id="simAlert">Simulate security alert</button><button class="btn ghost" id="simClear">Clear alert</button></div>
+      <h3>Activity log</h3>
+      <ul id="log" class="list"></ul>
+    </section>
+  </main>
+  <div id="toast" role="status"></div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
